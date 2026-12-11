@@ -78,50 +78,21 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     )
 })
 function コイン初期化 () {
-    コイン = sprites.create(img`
-        . . . b b . . . 
-        . . b 5 5 b . . 
-        . b 5 1 d 5 b . 
-        . b 5 1 3 5 b . 
-        . c d 1 3 5 c . 
-        . c d d 1 5 c . 
-        . . f d d f . . 
-        . . . f f . . . 
-        `, SpriteKind.Object)
-    tiles.placeOnTile(コイン, tiles.getTileLocation(1, 6))
-    コイン = sprites.create(img`
-        . . . b b . . . 
-        . . b 5 5 b . . 
-        . b 5 1 d 5 b . 
-        . b 5 1 3 5 b . 
-        . c d 1 3 5 c . 
-        . c d d 1 5 c . 
-        . . f d d f . . 
-        . . . f f . . . 
-        `, SpriteKind.Object)
-    tiles.placeOnTile(コイン, tiles.getTileLocation(2, 6))
-    コイン = sprites.create(img`
-        . . . b b . . . 
-        . . b 5 5 b . . 
-        . b 5 1 d 5 b . 
-        . b 5 1 3 5 b . 
-        . c d 1 3 5 c . 
-        . c d d 1 5 c . 
-        . . f d d f . . 
-        . . . f f . . . 
-        `, SpriteKind.Object)
-    tiles.placeOnTile(コイン, tiles.getTileLocation(3, 6))
-    コイン = sprites.create(img`
-        . . . b b . . . 
-        . . b 5 5 b . . 
-        . b 5 1 d 5 b . 
-        . b 5 1 3 5 b . 
-        . c d 1 3 5 c . 
-        . c d d 1 5 c . 
-        . . f d d f . . 
-        . . . f f . . . 
-        `, SpriteKind.Object)
-    tiles.placeOnTile(コイン, tiles.getTileLocation(4, 6))
+    列 = 1
+    for (let index = 0; index < 4; index++) {
+        コイン = sprites.create(img`
+            . . . b b . . . 
+            . . b 5 5 b . . 
+            . b 5 1 d 5 b . 
+            . b 5 1 3 5 b . 
+            . c d 1 3 5 c . 
+            . c d d 1 5 c . 
+            . . f d d f . . 
+            . . . f f . . . 
+            `, SpriteKind.Object)
+        tiles.placeOnTile(コイン, tiles.getTileLocation(列, 6))
+        列 += 1
+    }
 }
 controller.right.onEvent(ControllerButtonEvent.Repeated, function () {
     プレイヤー.x += 1
@@ -231,6 +202,7 @@ controller.left.onEvent(ControllerButtonEvent.Repeated, function () {
     プレイヤー.x += -1
 })
 let コイン: Sprite = null
+let 列 = 0
 let プレイヤー: Sprite = null
 タイルマップ初期化()
 プレイヤー初期化()
